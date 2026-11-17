@@ -1,52 +1,10 @@
-var VERSION = "v1.6.0";
+var VERSION = "v1.6.1";
 
 var save = null;
 var SLOT_SIZE = 0x11D088;
 var new_save = false;
 var game_type = 0;
 var cats = [...DLC_CAT_DEFAULTS];
-
-const skill_names = [
-  `Poison`, `Paralysis`, `Sleep`, `Stun`, `Hearing`, `Wind Res`, `Tremor Res`, `Bind Res`, `Heat Res`, `Cold Res`,
-  `ColdBlooded`, `HotBlooded`, `Anti-Theft`, `Def Lock`, `Frenzy Res`, `Biology`, `Bleeding`, `Attack`, `Defense`,
-  `Health`, `Fire Res`, `Water Res`, `Thunder Res`, `Ice Res`, `Dragon Res`, `Blight Res`, `Fire Atk`, `Water Atk`,
-  `Thunder Atk`, `Ice Atk`, `Dragon Atk`, `Elemental`, `Status`, `Sharpener`, `Handicraft`, `Sharpness`, `Fencing`,
-  `Grinder`, `Blunt`, `Crit Draw`, `Punish Draw`, `Sheathing`, `Sheathe Sharpen`, `Bladescale`, `Reload Spd`,
-  `Recoil`, `Precision`, `Normal Up`, `Pierce Up`, `Pellet Up`, `Heavy Up`, `Normal S+`, `Pierce S+`, `Pellet S+`,
-  `Crag S+`, `Clust S+`, `Poison C+`, `Para C+`, `Sleep C+`, `Power C+`, `Elem C+`, `C.Range C+`, `Exhaust C+`,
-  `Blast C+`, `Rapid Fire`, `Dead Eye`, `Loading`, `Haphazard`, `Ammo Saver`, `Expert`, `Tenderizer`, `Chain Crit`,
-  `Crit Status`, `Crit Element`, `Critical Up`, `Negative Crit`, `FastCharge`, `Stamina`, `Constitution`,
-  `Stam Recov`, `Distance Runner`, `Evasion`, `Evade Dist`, `Bubble`, `Guard`, `Guard Up`, `KO`, `Stam Drain`,
-  `Maestro`, `Artillery`, `Destroyer`, `Bomb Boost`, `Gloves Off`, `Spirit`, `Unscathed`, `Chance`, `Dragon Spirit`,
-  `Potential`, `Survivor`, `Furor`, `Crisis`, `Guts`, `Sense`, `Team Player`, `TeamLeader`, `Mounting`, `Vault`,
-  `Insight`, `Endurance`, `Prolong SP`, `Psychic`, `Perception`, `Ranger`, `Transporter`, `Protection`,
-  `Hero Shield`, `Rec Level`, `Rec Speed`, `Lasting Pwr`, `Wide-Range`, `Hunger`, `Gluttony`, `Eating`, `Light Eater`,
-  `Carnivore`, `Mycology`, `Botany`, `Combo Rate`, `Combo Plus`, `Speed Setup`, `Gathering`, `Honey`, `Charmer`,
-  `Whim`, `Fate`, `Carving`, `Capturer`, `Bherna`, `Kokoto`, `Pokke`, `Yukumo`, `Soaratorium`, `Flying Pub`,
-  `Redhelm`, `Snowbaron`, `Stonefist`, `Drilltusk`, `Dreadqueen`, `C.beard`, `Silverwind`, `Deadeye`, `Dreadking`,
-  `Thunderlord`, `Grimclaw`, `Hellblade`, `Nightcloak`, `Rustrazor`, `Soulseer`, `Boltreaver`, `Elderfrost`,
-  `Bloodbath`, `Redhelm X`, `Snowbaron X`, `Stonefist X`, `Drilltusk X`, `Dreadqueen X`, `Crystalbeard X`,
-  `Silverwind X`, `Deadeye X`, `Dreadking X`, `Thunderlord X`, `Grimclaw X`, `Hellblade X`, `Nightcloak X`,
-  `Rustrazor X`, `Soulseer X`, `Boltreaver X`, `Elderfrost X`, `Bloodbath X`, `D. Fencing`, `Edge Lore`, `PowerEater`,
-  `Mechanic`, `Brawn`, `Prayer`, `Covert`, `Edgemaster`, `SteadyHand`, `Status Res`, `Fury`, `Nimbleness`, `Readiness`,
-  `Resilience`, `Brutality`, `Stalwart`, `Prudence`, `Amplify`, `Hoarding`, `Avarice`, `Anti-Kushala`, `Anti-Chameleos`,
-  `Anti-Teostra`, `Secret Arts`, `Talisman Boost`, `Torso Up`, `Negate Poison`, `Double Poison`, `Negate Paralysis`,
-  `Double Paralysis`, `Negate Sleep`, `Double Sleep`, `Negate Stun`, `Halve Stun`, `Double Stun`, `HG Earplugs`,
-  `Earplugs`, `Windproof (Hi)`, `Windproof (Lo)`, `Tremor Res`, `Negate Bind`, `Heat Cancel`, `Heat Surge`,
-  `Cold Cancel`, `Cold Surge`, `Polar Hunter`, `Tropic Hunter`, `Anti-Theft`, `Iron Skin`, `Antivirus`, `Bio Master`,
-  `Bio Researcher`, `Negate Bleeding`, `Double Bleeding`, `Attack Up (L)`, `Attack Up (M)`, `Attack Up (S)`,
-  `Attack Down (S)`, `Attack Down (M)`, `Attack Down (L)`, `Defense Up (L)`, `Defense Up (M)`, `Defense Up (S)`,
-  `Defense Down (S)`, `Defense Down (M)`, `Defense Down (L)`, `Health +50`, `Health +20`, `Health -10`, `Health -30`,
-  `Fire Res +20`, `Fire Res +15`, `Fire Res -20`, `Water Res +20`, `Water Res +15`, `Water Res -20`, `Thunder Res +20`,
-  `Thunder Res +15`, `Thunder Res -20`, `Ice Res +20`, `Ice Res +15`, `Ice Res -20`, `Dragon Res +20`, `Dragon Res +15`,
-  `Dragon Res -20`, `Blightproof`, `Fire Atk +2`, `Fire Atk +1`, `Fire Atk Down`, `Water Atk +2`, `Water Atk +1`,
-  `Water Atk Down`, `Thunder Atk +2`, `Thunder Atk +1`, `Thunder Atk Down`, `Ice Atk +2`, `Ice Atk +1`, `Ice Atk Down`,
-  `Dragon Atk +2`, `Dragon Atk +1`, `Dragon Atk Down`, `Element Atk Up`, `Element Atk Down`, `Status Atk +2`,
-  `Status Atk +1`, `Status Atk Down`, `Speed Sharpening`, `Slow Sharpening`, `Sharpness +2`, `Sharpness +1`,
-  `Razor Sharp`, `Blunt Edge`, `Mind's Eye`, `Blind Eye`, `Heavy Polish`, `Bludgeoner`, `Critical Draw`,
-  `Punishing Draw`, `Quick Sheath`, `Challenge Sheath`, `Bladescale Hone`, `Reload Speed +3`, `Reload Speed +2`,
-  `Reload Speed +1`, `Reload Speed -1`, `Reload Speed -2`, `Reload Speed -3`
-];
 
 const shoutout_defaults = [`Let's do this!`, `Thanks!`, `Nice work!`, `Sorry!`, `Don't sweat it!`, `Congratulations!`, `Missed!`, `Thanks for hunting!`, `I'll set a trap!`, `I'll try to mount it!`, `I'll place a bomb!`, `I'll do a strong attack!`, `Follow me!`, `I'll use a Hunter Art!`, `Let's capture this thing!`, `I'm abandoning the Quest.`, `I'll use a Voucher.`, `I'll change equipment.`, `Choose any Quest you like!`, `I'll choose a Quest.`, `We'll need drinks.`, `Wait a sec for me!`, `All set!`, `I'm outta here.`, `Let's do this!`, `Thanks!`, `Nice work!`, `Sorry!`, `Don't sweat it!`, `Congratulations!`, `Missed!`, `Thanks for hunting!`, `I'll set a trap!`, `I'll try to mount it!`, `I'll place a bomb!`, `I'll do a strong attack!`, `Follow me!`, `I'll use a Hunter Art!`, `Let's capture this thing!`, `I'm abandoning the Quest.`, `I'll use a Voucher.`, `I'll change equipment.`, `Choose any Quest you like!`, `I'll choose a Quest.`, `We'll need drinks.`, `Wait a sec for me!`, `All set!`, `I'm outta here.`, `Let's do this!`, `Thanks!`, `Nice work!`, `Sorry!`, `Don't sweat it!`, `Congratulations!`, `Missed!`, `Thanks for hunting!`, `I'll set a trap!`, `I'll try to mount it!`, `I'll place a bomb!`, `I'll do a strong attack!`, `Follow me!`, `I'll use a Hunter Art!`, `Let's capture this thing!`, `I'm abandoning the Quest.`, `I'll use a Voucher.`, `I'll change equipment.`, `Choose any Quest you like!`, `I'll choose a Quest.`, `We'll need drinks.`, `Wait a sec for me!`, `All set!`, `I'm outta here.`, `I mounted it!`, `I'll set a trap!`, `I set up us a bomb!`, `I'm in trouble!`, `It has me pinned!`, `Thanks for the help!`, `Hunter Art 1 activated!`, `Hunter Art 2 activated!`, `Hunter Art 3 activated!`, `I mounted it!`, `I'll set a trap!`, `I set up us a bomb!`, `I'm in trouble!`, `It has me pinned!`, `Thanks for the help!`, `Hunter Art 1 activated!`, `Hunter Art 2 activated!`, `Hunter Art 3 activated!`, `I mounted it!`, `I'll set a trap!`, `I set up us a bomb!`, `I'm in trouble!`, `It has me pinned!`, `Thanks for the help!`, `Hunter Art 1 activated!`, `Hunter Art 2 activated!`, `Hunter Art 3 activated!`];
 
@@ -463,6 +421,59 @@ class SaveFile{
 		reader.readAsArrayBuffer(file);
 	}
 	
+	checkDUMMY(){
+		var equipped = [[], [], []];
+		var fused = [[], [], []];
+		var flagged = [[], [], []];
+		
+		const types = ["(None)", "Head", "Chest", "Arms", "Waist", "Legs", "Talisman", "Great Sword", "Sword & Shield", "Hammer", "Lance", "Heavy Bowgun", "", "Light Bowgun", "Long Sword", "Switch Axe", "Gunlance", "Bow", "Dual Blades", "Hunting Horn", "Insect Glaive", "Charge Blade", "Weapon", "Head", "Body"]
+		for(let slot = 0; slot < 3; slot++){
+			for(let i = 0; i < 6; i++){
+				const index = 0x110 + i * 0x2C;
+				const type = types[this.save_slots[slot].data[index] & 0x1F];
+				const id = this.save_slots[slot].data[index+3] << 8 | this.save_slots[slot].data[index+2];
+				const f_id = this.save_slots[slot].data[index+5] << 8 | this.save_slots[slot].data[index+4];
+				equipped[slot].push(["", type, id]);
+				if(i == 0) fused[slot].push(["", type, id]);
+				else fused[slot].push(["", type, f_id]);
+			}
+		}
+		
+		for(let slot = 0; slot < 3; slot++){
+			for(let i = 0; i < equipped[slot].length; i++){
+				Object.keys(DUMMY_DATA).forEach(key => {
+					var equipment = DUMMY_DATA[key]["Equipment"];
+					if(!equipment) return;
+					for(let piece of equipment){
+						if(piece[1] == equipped[slot][i][1] && piece[2] == equipped[slot][i][2]){
+							flagged[slot].push(piece);
+						}
+						else if(piece[1] == fused[slot][i][1] && piece[2] == fused[slot][i][2]){
+							flagged[slot].push([piece[0]+" (Fused)", piece[1], piece[2]]);
+						}
+					}
+				});
+			}
+		}
+		
+		var error = "Please unequip/swap out the following:\n";
+		var error_flag = false;
+		for(let slot = 0; slot < 3; slot++){
+			if(flagged[slot].length > 0){
+				error_flag = true;
+				error += `\nSaveslot ${slot+1} "${this.save_slots[slot].name}":\n`;
+				for(let i = 0; i < flagged[slot].length; i++){
+					error += `- ${flagged[slot][i][1]}: ${flagged[slot][i][0]}\n`;
+				}
+			}
+		}
+		if(error_flag){
+			alert(error);
+			return 1;
+		}
+		return 0;
+	}
+	
 	download(){
 		var save_type = document.getElementById("dropdown").selectedIndex;
 		var src_slot_offsets = this.slot_offsets;
@@ -491,6 +502,7 @@ class SaveFile{
 			off = 0x24;
 		}
 		else if(save_type == 2){
+			if(this.checkDUMMY()) return;
 			dst_slot_offsets = [
 				new DataView(CLEAN_MHGU_SAVE.buffer, 0x34, 0x38).getUint32(0, true)+0x24,
 				new DataView(CLEAN_MHGU_SAVE.buffer, 0x38, 0x3C).getUint32(0, true)+0x24,
@@ -608,7 +620,7 @@ function displayInfo(save) {
             <button onclick="exportSlot(${index})">Export</button>
             <button onclick="importSlot(${index})">Import</button>
 			
-			<button onclick="dedummifySlot(${index})" id="dedummify-${index}" style="margin-left: 215px; visibility: hidden">Remove DUMMY</button>
+			<button onclick="dedummifySlot(${index})" id="dedummify-${index}" style="margin-left: 210px; visibility: hidden">Remove DUMMY</button>
 			<select id="${index}_charms" class="dropdown" style="margin-right: -8px">
 				<option value=0>Athena</option>
 				<option value=1>mhxx.wiki-db</option>
