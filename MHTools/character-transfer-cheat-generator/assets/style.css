@@ -1,0 +1,126 @@
+html, body{
+	overscroll-behavior: none;
+}
+
+body{
+	font-family: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Segoe UI Emoji";
+	font-size: 12px;
+	color: #FFFFFF;
+	background-color: #202020;
+	background-image: url("bg.png");
+	background-repeat: no-repeat;
+	-moz-background-size: cover;
+    -webkit-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+	background-attachment: fixed;
+	background-position: 0 0; 
+	margin: 0;
+}
+
+.main{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 50px;
+
+}
+
+.title{
+	width: 856px;	
+}
+
+.subtitle{
+	margin-top: 20px;
+	width: 534px;
+}
+
+.table{
+	margin-top: 38px;
+	width: 768px;
+	height: 320px;
+	padding: 40px;
+	background: url("table.png");
+}
+
+.table th{
+	font-weight: bold;
+	font-size: 1.2em;
+}
+
+.table th, td{
+	text-align: center;
+}
+
+.table select{
+	width: 100%;
+}
+
+.code{
+	resize: none;
+	width: 600px;
+	height: 150px;
+}
+
+.textarea{
+	display: inline-block;
+	position: relative;
+}
+
+.copy{
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 5px;
+	color: #404040;
+	cursor: pointer;
+}
+
+.copy:hover{
+	color: #707070;
+}
+
+.copied{
+	opacity: 0;
+	position: absolute;
+	top: 6px;
+	right: 26px;
+	font-size: 12px;
+	color: #404040;
+	transition: opacity 1s;
+}
+
+.copied.fade{
+	opacity: 1;
+}
+
+@media only screen and (max-width: 600px){
+	.title{
+		width: 100vw;
+	}
+	
+	.subtitle{
+		width: 66.67vw;
+	}
+	
+	.table{
+		width: 100vw;
+		background-repeat: no-repeat;
+		background-position: 50%;
+		padding: 20px 10px;
+	}
+	
+	.table th{
+		font-size: 0.8em;
+	}
+	
+	.code{
+		width: 90vw;
+	}
+	
+	select{
+		font-size: 0.45em;
+		height: 24px;
+		font-weight: bold;
+	}
+}

@@ -2,75 +2,17 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Character Transfer Cheat Generator</title>
 
 <link rel="shortcut icon" href="assets/favicon.ico">
-<style>
-body{
-	font-family: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Segoe UI Emoji";
-	font-size: 12px;
-	color: #FFFFFF;
-	background-color: #202020;
-	background-image: url("assets/bg.png");
-	background-repeat: no-repeat;
-	-moz-background-size: cover;
-    -webkit-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-	background-attachment: fixed;
-	background-position: 0 0; 
-	margin: 0;
-}
-
-.main{
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	margin-top: 50px;
-
-}
-
-.title{
-	width: 856px;	
-}
-
-.table{
-	margin-top: 38px;
-	width: 768px;
-	height: 320px;
-	padding: 40px;
-	background: url("assets/table.png");
-}
-
-.table th{
-	font-weight: bold;
-	font-size: 1.2em;
-}
-
-.table th, td{
-	text-align: center;
-}
-
-.table select{
-	width: 100%;
-}
-
-.code{
-	resize: none;
-	width: 600px;
-	height: 75px;
-}
-
-.codeP3{
-	resize: none;
-	width: 600px;
-	height: 150px;
-}
-</style>
+<link rel="stylesheet" type="text/css" href="assets/style.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
 <div class="main">
 <div><img src="assets/title.png" class="title"/></div>
+<div><img src="assets/subtitle.png" class="subtitle"/></div>
 <div><table class="table">
 	<tr>
 		<th width="33%">Source Game</th>
@@ -87,7 +29,7 @@ body{
 		<td id="src_td"/>
 		<td id="dst_td"/>
 	</tr><tr>
-		<td colspan=3><textarea class="code" id="code_ta" readonly></textarea></td>
+		<td colspan=3><div class="textarea"><textarea class="code" id="code_ta" readonly></textarea><span id="copied" class="copied">Copied!&nbsp;</span><i class="copy fa fa-copy" style="font-size: 1.5em" onClick="copyCode()"></i></div></td>
 	</tr><tr>
 		<td colspan=3><button onclick="generateCode()"><b>Generate Cheat</b></button></td>
 </table></div>
@@ -164,14 +106,36 @@ function generateCode(){
 
 	let code_ta = document.getElementById("code_ta");
 	code_ta.value = code;
-	if(src_type == 2){
-		code_ta.classList.remove("code");
-		code_ta.classList.add("codeP3");
-	}
-	else{
-		code_ta.classList.remove("codeP3");
-		code_ta.classList.add("code");
-	}
+}
+
+function copyCode(){
+	let code = document.getElementById("code_ta").value;
+	if(navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function() {
+			showCopiedMessage();
+        }).catch(function(err) {
+        });
+    } else {
+        //Older browsers
+        var textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+			showCopiedMessage()
+        } catch (err) {
+        }
+        document.body.removeChild(textArea);
+    }
+}
+
+function showCopiedMessage(){
+	var copied = document.getElementById("copied");
+	copied.classList.toggle("fade");
+	setTimeout(function() {
+		copied.classList.toggle("fade");
+	}, 2000);
 }
 
 getType();
