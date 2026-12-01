@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Character Transfer Cheat Generator</title>
+
+<link rel="shortcut icon" href="assets/favicon.ico">
+<style>
+body{
+	font-family: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Segoe UI Emoji";
+	font-size: 12px;
+	color: #FFFFFF;
+	background-color: #202020;
+	background-image: url("assets/bg.png");
+	background-repeat: no-repeat;
+	-moz-background-size: cover;
+    -webkit-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+	background-attachment: fixed;
+	background-position: 0 0; 
+	margin: 0;
+}
+
+.main{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 50px;
+
+}
+
+.title{
+	width: 856px;	
+}
+
+.table{
+	margin-top: 38px;
+	width: 768px;
+	height: 320px;
+	padding: 40px;
+	background: url("assets/table.png");
+}
+
+.table th{
+	font-weight: bold;
+	font-size: 1.2em;
+}
+
+.table th, td{
+	text-align: center;
+}
+
+.table select{
+	width: 100%;
+}
+
+.code{
+	resize: none;
+	width: 600px;
+	height: 80px;
+}
+</style>
+</head>
+<body>
+<div class="main">
+<div><img src="assets/title.png" class="title"/></div>
+<div><table class="table">
+	<tr>
+		<th width="33%">Source Game</th>
+		<th width="33%">Source Region</th>
+		<th width="33%">Destination Region</th>
+	</tr><tr>
+		<td>
+			<select id="src_type" onchange="getType()">
+				<option value=0 selected>Portable / Freedom</option>
+				<option value=1>Portable 2nd / Freedom 2</option>
+			</select>
+		</td>
+		<td id="src_td"/>
+		<td id="dst_td"/>
+	</tr><tr>
+		<td colspan=3><textarea class="code" id="code_ta" readonly></textarea></td>
+	</tr><tr>
+		<td colspan=3><button onclick="generateCode()"><b>Generate Cheat</b></button></td>
+</table></div>
+</div>
+<script>
+var src_type = 0;
+
+const names = [["Portable (JPN)", "Freedom (USA)", "Freedom (EUR)"], ["Portable 2nd (JPN)", "Freedom 2 (USA)", "Freedom 2 (EUR)"], ["Portable 2nd G (JPN)", "Freedom Unite (USA)", "Freedom Unite (EUR)"], ["Portable 3rd (JPN)", "Portable 3rd HD (JPN)"]];
+const ids = [["ULJM05066", "ULUS10084", "ULES00318"], ["ULJM05156", "ULUS10266", "ULES00851"], ["ULJM05500", "ULUS10391", "ULES01213"]];
+const addresses = [[0x08944A80, 0x08945420, 0x08946680], [0x089B0070, 0x089B4FF0, 0x089B4ED0], [0x08966E58, 0x0896BB08]];
+
+function addDestinations(){
+	let dst_td = document.getElementById("dst_td");
+	var html = '<select id="dst_id">';
+	if(src_type == 2){
+		for(let i = 0; i < 2; i++){
+			var name = names[src_type+1][i];
+			html += `<option value=${i}>${name}</option>`;
+		}
+	}
+	else{
+		for(let i = 0; i < 3; i++){
+			var name = names[src_type+1][i];
+			html += `<option value=${i}>${name}</option>`;
+		}
+	}
+	html += '</select>';
+	dst_td.innerHTML = html;
+}
+
+function addSources(){
+	let src_td = document.getElementById("src_td");
+	var html = '<select id="src_id">';
+	for(let i = 0; i < 3; i++){
+		var name = names[src_type][i];
+		html += `<option value=${i}>${name}</option>`;
+	}
+	html += '</select>';
+	src_td.innerHTML = html;
+	addDestinations();
+}
+
+function getType(){
+	src_type = parseInt(document.getElementById("src_type").value);
+	addSources();
+}
+
+function generateCode(){
+	let src_id = parseInt(document.getElementById("src_id").value);
+	let dst_id = parseInt(document.getElementById("dst_id").value);
+	let src_name = names[src_type][src_id];
+	let dst_name = names[src_type+1][dst_id];
+	let id = ids[src_type][src_id] + "\0\0\0";
+	
+	var code = `_C1 ${src_name} -> ${dst_name}\n`;
+	for(let i = 0; i < 3; i++){
+		code += "_L 0x2" + (addresses[src_type][dst_id] + i*4 - 0x08800000).toString(16).toUpperCase().padStart(7, '0') + " 0x";
+		for(let j = 3; j >= 0; j--){
+			code += id.charCodeAt(4*i+j).toString(16).toUpperCase().padStart(2, '0');
+		}
+		code += "\n";
+	}
+
+	let code_ta = document.getElementById("code_ta");
+	code_ta.value = code;
+}
+
+getType();
+</script>
+</body>
+</html>
+
+
