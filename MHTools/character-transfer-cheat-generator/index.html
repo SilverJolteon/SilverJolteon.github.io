@@ -135,7 +135,7 @@ function generateCode(){
 	let dst_name = names[src_type+1][dst_id];
 	let id = ids[src_type][src_id] + "\0\0\0";
 	
-	var code = `_C1 ${src_name} -> ${dst_name}\n`;
+	var code = `_C1 Import from ${src_name}\n`;
 	for(let i = 0; i < 3; i++){
 		code += "_L 0x2" + (addresses[src_type][dst_id] + i*4 - 0x08800000).toString(16).toUpperCase().padStart(7, '0') + " 0x";
 		for(let j = 3; j >= 0; j--){
