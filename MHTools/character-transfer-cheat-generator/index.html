@@ -58,7 +58,13 @@ body{
 .code{
 	resize: none;
 	width: 600px;
-	height: 80px;
+	height: 75px;
+}
+
+.codeP3{
+	resize: none;
+	width: 600px;
+	height: 150px;
 }
 </style>
 </head>
@@ -75,6 +81,7 @@ body{
 			<select id="src_type" onchange="getType()">
 				<option value=0 selected>Portable / Freedom</option>
 				<option value=1>Portable 2nd / Freedom 2</option>
+				<option value=2>Portable 2nd G / Freedom Unite</option>
 			</select>
 		</td>
 		<td id="src_td"/>
@@ -91,6 +98,8 @@ var src_type = 0;
 const names = [["Portable (JPN)", "Freedom (USA)", "Freedom (EUR)"], ["Portable 2nd (JPN)", "Freedom 2 (USA)", "Freedom 2 (EUR)"], ["Portable 2nd G (JPN)", "Freedom Unite (USA)", "Freedom Unite (EUR)"], ["Portable 3rd (JPN)", "Portable 3rd HD (JPN)"]];
 const ids = [["ULJM05066", "ULUS10084", "ULES00318"], ["ULJM05156", "ULUS10266", "ULES00851"], ["ULJM05500", "ULUS10391", "ULES01213"]];
 const addresses = [[0x08944A80, 0x08945420, 0x08946680], [0x089B0070, 0x089B4FF0, 0x089B4ED0], [0x08966E58, 0x0896BB08]];
+const encryptions = ["S)R?Bf8xW3#5h9lGU8wR", "3Nc94Hq1zOLh8d62Sb69", "3Nc94Hq1zOLh8d62Sb69"];
+const encryption_addr = [0x08966F04, 0x0896BBA8];
 
 function addDestinations(){
 	let dst_td = document.getElementById("dst_td");
@@ -143,9 +152,26 @@ function generateCode(){
 		}
 		code += "\n";
 	}
+	if(src_type == 2){
+		for(let i = 0; i < 5; i++){
+			code += "_L 0x2" + (encryption_addr[dst_id] + i*4 - 0x08800000).toString(16).toUpperCase().padStart(7, '0') + " 0x";
+			for(let j = 3; j >= 0; j--){
+				code += encryptions[src_id].charCodeAt(4*i+j).toString(16).toUpperCase().padStart(2, '0');
+			}
+			code += "\n";
+		}
+	}
 
 	let code_ta = document.getElementById("code_ta");
 	code_ta.value = code;
+	if(src_type == 2){
+		code_ta.classList.remove("code");
+		code_ta.classList.add("codeP3");
+	}
+	else{
+		code_ta.classList.remove("codeP3");
+		code_ta.classList.add("code");
+	}
 }
 
 getType();
